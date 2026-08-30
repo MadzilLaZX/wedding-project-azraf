@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: #faf7f1;
+  --color-champagne: #f1e6d2;
+  --color-beige: #e4d6be;
+  --color-baby-blue: #b9d3e4;
+  --color-baby-blue-deep: #7fa5c2;
+  --color-gold: #b08d57;
+  --color-gold-soft: #cbb488;
+  --color-ink: #22282b;
+  --color-ink-soft: #5b6467;
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-manrope);
+
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-section: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-baby-blue);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-baby-blue-deep);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.hairline {
+  border-color: color-mix(in srgb, var(--color-gold) 45%, transparent);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* scroll-lock utility applied to <body> while the loading/envelope gate is active */
+body.scroll-lock {
+  overflow: hidden;
+  height: 100dvh;
 }

@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Meraj & Raisa — Engagement Ceremony
 
-## Getting Started
+A premium, editorial digital invitation for the engagement ceremony of
+**Meraj Hassan Esham** & **Raisa Khan Mahin** — Friday, September 4, 2026,
+Le Méridien Dhaka.
 
-First, run the development server:
+Full creative direction, design system, architecture, and the inspiration-site
+UX audit live in [`PLANNING.md`](./PLANNING.md).
+
+## Stack
+
+- Next.js 16 (App Router) + TypeScript
+- Tailwind CSS v4
+- Framer Motion
+- Zod (shared client/server validation)
+- Google Sheets API (`googleapis`), server-only, for RSVP storage
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## RSVP → Google Sheets
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The RSVP form posts to `app/api/rsvp/route.ts`, which validates and rate-limits
+the submission server-side, then appends a row to a private Google Sheet via a
+service account. See [`.env.example`](./.env.example) for the three variables
+required (`GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_PRIVATE_KEY`,
+`GOOGLE_SHEET_ID`) — **share the target Sheet with the service account email as
+Editor**, scoped to that sheet only.
 
-## Learn More
+Without those variables set, the endpoint still returns success end-to-end and
+logs the submission to the server console instead — useful for local dev and
+preview deployments before the Sheet is wired up.
 
-To learn more about Next.js, take a look at the following resources:
+## Placeholder assets
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Photography and the monogram mark are currently tasteful abstract placeholders
+(see `components/ui/PlaceholderPanel.tsx` and `components/ui/Monogram.tsx`) —
+swap in real photography via the `src` prop once available, and replace the
+inline SVG monogram if the client provides an existing mark.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/            routes, layout, globals.css, api/rsvp
+components/
+  sections/     the 13 story beats (Loading → Closing)
+  rsvp/         the RSVP form
+  motion/       shared motion primitives (reveal, mask, parallax, stagger)
+  ui/           buttons, inputs, monogram, placeholder panel
+hooks/          useCountdown
+lib/            constants, zod schemas, sanitize, rate limit, Sheets writer
+```
