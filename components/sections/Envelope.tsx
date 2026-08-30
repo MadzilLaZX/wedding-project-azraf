@@ -5,13 +5,22 @@ import { useState } from "react";
 import { Monogram } from "@/components/ui/Monogram";
 import { EVENT } from "@/lib/constants";
 
-export function Envelope({ onOpen }: { onOpen: () => void }) {
+export function Envelope({
+  onOpen,
+  onGesture,
+}: {
+  onOpen: () => void;
+  /** Called synchronously inside the tap handler, before any delay — the one
+   * moment with a real user gesture browsers will honor for audio autoplay. */
+  onGesture?: () => void;
+}) {
   const reduceMotion = useReducedMotion();
   const [opening, setOpening] = useState(false);
 
   const handleOpen = () => {
     if (opening) return;
     setOpening(true);
+    onGesture?.();
     setTimeout(onOpen, reduceMotion ? 0 : 750);
   };
 

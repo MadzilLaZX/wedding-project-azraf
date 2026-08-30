@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LoadingScreen } from "@/components/sections/LoadingScreen";
 import { Envelope } from "@/components/sections/Envelope";
 import { Hero } from "@/components/sections/Hero";
@@ -14,11 +14,13 @@ import { Venue } from "@/components/sections/Venue";
 import { DressCode } from "@/components/sections/DressCode";
 import { RSVP } from "@/components/sections/RSVP";
 import { Closing } from "@/components/sections/Closing";
+import { MusicToggle, type MusicToggleHandle } from "@/components/ui/MusicToggle";
 
 type Phase = "loading" | "gate" | "open";
 
 export function InvitationExperience() {
   const [phase, setPhase] = useState<Phase>("loading");
+  const musicRef = useRef<MusicToggleHandle>(null);
 
   useEffect(() => {
     document.body.classList.toggle("scroll-lock", phase !== "open");
@@ -31,8 +33,18 @@ export function InvitationExperience() {
         {phase === "loading" && (
           <LoadingScreen key="loading" onDone={() => setPhase("gate")} />
         )}
-        {phase === "gate" && <Envelope key="gate" onOpen={() => setPhase("open")} />}
+        {phase === "gate" && (
+          <Envelope
+            key="gate"
+            onOpen={() => setPhase("open")}
+            onGesture={() => musicRef.current?.attemptAutoplay()}
+          />
+        )}
       </AnimatePresence>
+
+      {phase !== "loading" && (
+        <MusicToggle ref={musicRef} src="/audio/sila.mp3" visible={phase === "open"} />
+      )}
 
       <main>
         <Hero />
