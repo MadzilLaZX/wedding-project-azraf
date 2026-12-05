@@ -7,10 +7,10 @@ import { Envelope } from "@/components/sections/Envelope";
 import { Hero } from "@/components/sections/Hero";
 import { Intro } from "@/components/sections/Intro";
 import { Couple } from "@/components/sections/Couple";
+import { Interlude } from "@/components/sections/Interlude";
 import { Countdown } from "@/components/sections/Countdown";
 import { EventDetails } from "@/components/sections/EventDetails";
 import { Venue } from "@/components/sections/Venue";
-import { RSVP } from "@/components/sections/RSVP";
 import { Closing } from "@/components/sections/Closing";
 import { Signature } from "@/components/sections/Signature";
 import { MusicToggle, type MusicToggleHandle } from "@/components/ui/MusicToggle";
@@ -49,10 +49,10 @@ export function InvitationExperience() {
         <Hero />
         <Intro />
         <Couple />
+        <Interlude />
         <Countdown />
         <EventDetails />
         <Venue />
-        <RSVP />
         <Closing />
       </main>
       <Signature />

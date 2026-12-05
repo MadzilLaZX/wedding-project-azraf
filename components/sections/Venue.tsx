@@ -29,6 +29,28 @@ export function Venue() {
             Get Directions
           </LinkButton>
         </RevealOnScroll>
+
+        {/* RSVP numbers, placed after the venue as on the printed card */}
+        <RevealOnScroll delay={0.1} className="mt-10 flex flex-col items-center gap-2">
+          <p className="font-body text-xs uppercase tracking-[0.2em] text-ink-soft">RSVP</p>
+          <ul className="flex flex-col items-center gap-1 font-display text-lg text-ink">
+            {EVENT.rsvpContacts.map((c) =>
+              c.verified ? (
+                <li key={c.display}>
+                  <a
+                    href={`tel:+${c.international}`}
+                    className="underline decoration-gold/40 underline-offset-4 hover:decoration-gold"
+                  >
+                    {c.display}
+                  </a>
+                </li>
+              ) : (
+                // Shown exactly as printed; not linked until the number is confirmed.
+                <li key={c.display}>{c.display}</li>
+              )
+            )}
+          </ul>
+        </RevealOnScroll>
       </div>
     </section>
   );
