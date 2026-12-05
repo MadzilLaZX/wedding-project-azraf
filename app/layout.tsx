@@ -25,7 +25,8 @@ const amiri = Amiri({
   preload: false,
 });
 
-const title = "Meraj & Raisa — Wedding Reception";
+const couple = `${COUPLE.groom.short} & ${COUPLE.bride.short}`;
+const title = `${couple} — Wedding Reception`;
 const when = `${EVENT.day}, ${EVENT.date} · ${EVENT.time}`;
 const description = `Assalamu Alaikum. With the blessings of our families, you are cordially invited to the Wedding Reception of ${COUPLE.groom.full} & ${COUPLE.bride.full} — ${when}, ${EVENT.venue.name}.`;
 
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
     description: `${when} · ${EVENT.venue.name}`,
     type: "website",
     url: SITE_URL,
-    siteName: "Meraj & Raisa",
+    siteName: couple,
     locale: "en_GB",
   },
   twitter: {

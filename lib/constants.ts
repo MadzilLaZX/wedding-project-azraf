@@ -3,10 +3,12 @@ export const SITE_URL = "https://wedding-project-esham.vercel.app";
 export const COUPLE = {
   groom: {
     full: "Meraj Hassan Esham",
+    short: "Meraj",
     lineage: "Son of Late Mohammad Hasan Uddin & Humaira Parveen",
   },
   bride: {
     full: "Raisa Khan Mahin",
+    short: "Mahin", // the couple go by Meraj & Mahin, hence the M & M monogram
     lineage: "Daughter of Rafiqul Islam Khan & Mohsen Ara Khan",
   },
   monogram: "M & M",

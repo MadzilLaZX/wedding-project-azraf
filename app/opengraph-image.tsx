@@ -62,7 +62,7 @@ export default async function Image() {
           {EVENT.occasion}
         </div>
         <div style={{ display: "flex", fontFamily: serif, fontSize: 76, marginTop: 10 }}>
-          Meraj <span style={{ color: "#a8844f", margin: "0 22px" }}>&amp;</span> Raisa
+          {COUPLE.groom.short} <span style={{ color: "#a8844f", margin: "0 22px" }}>&amp;</span> {COUPLE.bride.short}
         </div>
         <div style={{ fontSize: 26, color: "#5f5b52", marginTop: 14 }}>
           {`${EVENT.day}, ${EVENT.date} · ${EVENT.time} · ${EVENT.venue.name}`}

@@ -35,7 +35,7 @@ export function icsFile() {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Meraj & Raisa//Wedding Reception//EN",
+    `PRODID:-//${COUPLE.groom.short} & ${COUPLE.bride.short}//Wedding Reception//EN`,
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",

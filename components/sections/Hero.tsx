@@ -60,9 +60,9 @@ export function Hero() {
           transition={{ delay: 0.3, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-4xl italic leading-tight text-balance sm:text-5xl"
         >
-          {COUPLE.groom.full.split(" ")[0]}{" "}
+          {COUPLE.groom.short}{" "}
           <span className="not-italic text-gold">&amp;</span>{" "}
-          {COUPLE.bride.full.split(" ")[0]}
+          {COUPLE.bride.short}
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 10 }}

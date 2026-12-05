@@ -1,4 +1,4 @@
-# Meraj & Raisa — Wedding Reception
+# Meraj & Mahin — Wedding Reception
 
 A premium, editorial digital invitation for the Wedding Reception of
 **Meraj Hassan Esham** & **Raisa Khan Mahin** — Tuesday, December 29, 2026,
