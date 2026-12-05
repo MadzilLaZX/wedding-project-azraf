@@ -1,35 +1,51 @@
+export const SITE_URL = "https://wedding-project-esham.vercel.app";
+
 export const COUPLE = {
   groom: {
     full: "Meraj Hassan Esham",
-    parents: { father: "Mr. Mohammad Hasan Uddin", mother: "Mrs. Humaira Parveen" },
+    lineage: "Son of Late Mohammad Hasan Uddin & Humaira Parveen",
   },
   bride: {
     full: "Raisa Khan Mahin",
-    parents: { father: "Mr. Rafiqul Islam Khan", mother: "Mrs. Mala Khan" },
+    lineage: "Daughter of Rafiqul Islam Khan & Mohsen Ara Khan",
   },
-  monogram: "M & R",
+  monogram: "M & M",
+} as const;
+
+/** Wording taken verbatim from the printed reception card. */
+export const INVITATION = {
+  bismillah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+  bismillahTranslation: "In the name of Almighty Allah, the Most Beneficent, the Most Merciful",
+  request:
+    "With the blessings of our beloved families, we cordially request the honour of your gracious presence & prayers to the",
 } as const;
 
 export const EVENT = {
   opening: "Assalamu Alaikum",
-  occasion: "Engagement Ceremony",
-  hostedBy: "Hosted by the Groom's Family",
-  day: "Friday",
-  date: "September 4, 2026",
-  // ISO used by the countdown — time is a placeholder (6:00 PM) pending client confirmation
-  isoDateTime: "2026-09-04T18:00:00+06:00",
+  occasion: "Wedding Reception",
+  day: "Tuesday",
+  date: "December 29, 2026",
+  time: "7:00 PM",
+  timeZone: "Asia/Dhaka",
+  // 7:00 PM Bangladesh Standard Time (UTC+6, no DST). No end time is published,
+  // so none is invented anywhere (calendar entries carry a start time only).
+  isoDateTime: "2026-12-29T19:00:00+06:00",
   venue: {
-    name: "Le Méridien Dhaka",
-    address: "79/A Commercial Area Road, Dhaka 1229",
-    mapsUrl:
-      "https://www.google.com/maps?q=Le+M%C3%A9ridien+Dhaka,+79/A+Commercial+Area+Road,+Dhaka+1229&ftid=0x3755c700023fd427:0x641522159780e7e2",
+    name: "Purbachal Club Limited",
+    addressLines: ["Rajuk, Plot-04, Road-203, Sector-12,", "Purbachal New Town Project 1229."],
+    // Search-by-name-and-address so Google resolves the listing itself. The
+    // exact pin has not been verified against the club; see README.
     directionsUrl:
-      "https://www.google.com/maps/dir/?api=1&destination=Le+M%C3%A9ridien+Dhaka,+79%2FA+Commercial+Area+Road,+Dhaka+1229",
+      "https://www.google.com/maps/search/?api=1&query=Purbachal+Club+Limited%2C+Plot-04%2C+Road-203%2C+Sector-12%2C+Purbachal+New+Town%2C+Dhaka+1229",
   },
-  dressCode: {
-    gentlemen: "Sherwani",
-    ladies: "Saree",
-    theme: ["Baby Blue", "Beige"],
-  },
-  closing: "We can't wait to celebrate this beginning with you.",
+  /**
+   * RSVP numbers exactly as printed on the card. The first has 12 digits (a
+   * Bangladeshi mobile number has 11), so it is shown as printed but never
+   * linked for calling or WhatsApp until the family confirms it.
+   */
+  rsvpContacts: [
+    { display: "019124878726", verified: false },
+    { display: "01715130430", verified: true, international: "8801715130430" },
+  ],
+  closing: "Your presence is the greatest blessing as we celebrate the beginning of our forever.",
 } as const;

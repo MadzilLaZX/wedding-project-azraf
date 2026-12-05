@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, referenceId: "ok" });
   }
 
-  const referenceId = `MR-${Date.now().toString(36).toUpperCase()}`;
+  const referenceId = `MM-${Date.now().toString(36).toUpperCase()}`;
 
   try {
     await appendRsvpRow(data, {

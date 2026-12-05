@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Amiri, Fraunces, Manrope } from "next/font/google";
+import { COUPLE, EVENT, SITE_URL } from "@/lib/constants";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -15,31 +16,51 @@ const manrope = Manrope({
   display: "swap",
 });
 
+// Used for the Bismillah line only, so it is not preloaded on first paint.
+const amiri = Amiri({
+  variable: "--font-amiri",
+  subsets: ["arabic"],
+  weight: "400",
+  display: "swap",
+  preload: false,
+});
+
+const title = "Meraj & Raisa — Wedding Reception";
+const when = `${EVENT.day}, ${EVENT.date} · ${EVENT.time}`;
+const description = `Assalamu Alaikum. With the blessings of our families, you are cordially invited to the Wedding Reception of ${COUPLE.groom.full} & ${COUPLE.bride.full} — ${when}, ${EVENT.venue.name}.`;
+
 export const metadata: Metadata = {
-  title: "Meraj & Raisa — Engagement Ceremony",
-  description:
-    "Assalamu Alaikum. You are cordially invited to the engagement ceremony of Meraj Hassan Esham & Raisa Khan Mahin, Friday September 4, 2026, Le Méridien Dhaka.",
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
   openGraph: {
-    title: "Meraj & Raisa — Engagement Ceremony",
-    description: "Friday, September 4, 2026 · Le Méridien Dhaka",
+    title,
+    description: `${when} · ${EVENT.venue.name}`,
     type: "website",
+    url: SITE_URL,
+    siteName: "Meraj & Raisa",
+    locale: "en_GB",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: `${when} · ${EVENT.venue.name}`,
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  themeColor: "#faf7f1",
+  themeColor: "#fbf8f2",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${manrope.variable} ${amiri.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-ivory text-ink">{children}</body>
+      <body className="paper min-h-full bg-ivory text-ink">{children}</body>
     </html>
   );
 }

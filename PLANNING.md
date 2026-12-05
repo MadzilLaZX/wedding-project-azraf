@@ -1,3 +1,5 @@
+> **Historical:** this is the original planning document for the engagement ceremony (Sept 2026). The site has since been updated for the Wedding Reception on Dec 29, 2026; current event details live in `lib/constants.ts` and the README.
+
 # M & R — Digital Engagement Invitation
 ### Pre-Implementation Package
 

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
+import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 
 /** Reveals text word-by-word on scroll — used for short, emotionally-weighted copy. */
 export function StaggerText({
@@ -12,7 +13,7 @@ export function StaggerText({
   className?: string;
   as?: "p" | "h1" | "h2" | "h3";
 }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionSafe();
   const words = text.split(" ");
 
   const container: Variants = {

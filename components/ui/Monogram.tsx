@@ -7,7 +7,7 @@ export function Monogram({ size = 72, className }: { size?: number; className?: 
       fill="none"
       className={className}
       role="img"
-      aria-label="M & R monogram"
+      aria-label="M & M monogram"
     >
       <circle
         cx="48"
@@ -27,7 +27,11 @@ export function Monogram({ size = 72, className }: { size?: number; className?: 
         fontSize="30"
         fill="var(--color-ink)"
       >
-        M &amp; R
+        M
+        <tspan dx="2" fontSize="21" fill="var(--color-gold)">
+          &amp;
+        </tspan>
+        <tspan dx="2">M</tspan>
       </text>
     </svg>
   );

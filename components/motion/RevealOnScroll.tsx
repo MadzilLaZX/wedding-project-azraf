@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
+import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import type { ReactNode } from "react";
 
 type Direction = "up" | "none";
@@ -16,7 +17,7 @@ export function RevealOnScroll({
   direction?: Direction;
   className?: string;
 }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionSafe();
 
   const variants: Variants = {
     hidden: {

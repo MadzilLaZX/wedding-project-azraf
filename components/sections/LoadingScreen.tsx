@@ -1,11 +1,12 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import { useEffect, useState } from "react";
 import { Monogram } from "@/components/ui/Monogram";
 
 export function LoadingScreen({ onDone }: { onDone: () => void }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionSafe();
   const [progress, setProgress] = useState(0);
   const [skippable, setSkippable] = useState(false);
 
@@ -35,8 +36,6 @@ export function LoadingScreen({ onDone }: { onDone: () => void }) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduceMotion]);
-
-  if (reduceMotion) return null;
 
   return (
     <motion.div

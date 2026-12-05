@@ -9,12 +9,12 @@ export function PlaceholderPanel({
   src,
   alt,
   className,
-  tone = "blue",
+  tone = "sage",
 }: {
   src?: string;
   alt?: string;
   className?: string;
-  tone?: "blue" | "beige";
+  tone?: "sage" | "beige";
 }) {
   if (src) {
     // eslint-disable-next-line @next/next/no-img-element
@@ -22,9 +22,9 @@ export function PlaceholderPanel({
   }
 
   const gradient =
-    tone === "blue"
-      ? "linear-gradient(145deg, #dce8f0 0%, #b9d3e4 45%, #eadfc9 100%)"
-      : "linear-gradient(145deg, #f1e6d2 0%, #e4d6be 55%, #cfe0eb 100%)";
+    tone === "sage"
+      ? "linear-gradient(145deg, #e4e9da 0%, #c3cdb2 45%, #ece1cc 100%)"
+      : "linear-gradient(145deg, #f3eadb 0%, #e8dcc6 55%, #d7dfca 100%)";
 
   return (
     <div

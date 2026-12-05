@@ -102,8 +102,8 @@ export function RSVPForm() {
           <p className="font-display text-2xl italic text-ink">Thank you, {name.split(" ")[0]}</p>
           <p className="max-w-xs font-body text-sm text-ink-soft">
             {attending === "yes"
-              ? "Your attendance has been confirmed. We can't wait to celebrate with you."
-              : "Thank you for letting us know — you'll be in our thoughts."}
+              ? `We've reserved ${totalGuests === 1 ? "a place for you" : `${totalGuests} places, including you`} at the reception. We look forward to celebrating with you.`
+              : "Thank you for letting us know. We will keep you in our prayers."}
           </p>
           {referenceId && (
             <p className="font-body text-[11px] uppercase tracking-[0.15em] text-ink-soft/70">
@@ -122,7 +122,7 @@ export function RSVPForm() {
         >
           <Input
             id="rsvp-name"
-            label="Name"
+            label="Full Name"
             autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -152,12 +152,15 @@ export function RSVPForm() {
 
           {attending === "yes" && (
             <>
-              <Stepper label="Adults" value={adults} onChange={setAdults} min={1} />
+              <p className="-mb-2 font-body text-sm text-ink-soft">
+                How many people are attending, <strong className="font-medium text-ink">including yourself</strong>?
+              </p>
+              <Stepper label="Adults (incl. you)" value={adults} onChange={setAdults} min={1} />
               <Stepper label="Children" value={children} onChange={setChildren} min={0} />
 
               <div className="flex items-center justify-between border-t border-ink/10 pt-4">
                 <span className="text-xs uppercase tracking-[0.1em] text-ink-soft">
-                  Total Guests
+                  Total, including you
                 </span>
                 <span className="font-display text-lg">{totalGuests}</span>
               </div>

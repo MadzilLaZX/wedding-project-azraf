@@ -1,18 +1,21 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-ivory: #faf7f1;
-  --color-champagne: #f1e6d2;
-  --color-beige: #e4d6be;
-  --color-baby-blue: #b9d3e4;
-  --color-baby-blue-deep: #7fa5c2;
-  --color-gold: #b08d57;
+  /* Reception palette, drawn from the printed card: warm beige, soft ivory,
+     cream, sage + muted botanical green, restrained champagne gold. */
+  --color-ivory: #fbf8f2;
+  --color-champagne: #f3eadb;
+  --color-beige: #e8dcc6;
+  --color-sage: #c3cdb2;
+  --color-sage-deep: #5f7356;
+  --color-gold: #a8844f;
   --color-gold-soft: #cbb488;
-  --color-ink: #22282b;
-  --color-ink-soft: #5b6467;
+  --color-ink: #2b2a25;
+  --color-ink-soft: #5f5b52;
 
   --font-display: var(--font-fraunces);
   --font-body: var(--font-manrope);
+  --font-arabic: var(--font-amiri);
 
   --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-section: cubic-bezier(0.65, 0, 0.35, 1);
@@ -39,17 +42,26 @@ body {
 }
 
 ::selection {
-  background: var(--color-baby-blue);
+  background: var(--color-sage);
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-baby-blue-deep);
+  outline: 2px solid var(--color-sage-deep);
   outline-offset: 3px;
 }
 
 .font-display {
   font-family: var(--font-display);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic), serif;
+}
+
+/* Fine paper grain, a single small tile rasterised once and repeated. */
+.paper {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .26 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .hairline {

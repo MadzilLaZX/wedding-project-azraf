@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotionSafe } from "@/hooks/useReducedMotionSafe";
 import type { ReactNode } from "react";
 
 /** Wipes a solid panel away to reveal its contents — used for cards/section headers. */
@@ -13,7 +14,7 @@ export function MaskReveal({
   className?: string;
   panelClassName?: string;
 }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionSafe();
 
   return (
     <div className={`relative overflow-hidden ${className ?? ""}`}>
