@@ -12,6 +12,7 @@ import { EventDetails } from "@/components/sections/EventDetails";
 import { Venue } from "@/components/sections/Venue";
 import { RSVP } from "@/components/sections/RSVP";
 import { Closing } from "@/components/sections/Closing";
+import { Signature } from "@/components/sections/Signature";
 import { MusicToggle, type MusicToggleHandle } from "@/components/ui/MusicToggle";
 
 type Phase = "loading" | "gate" | "open";
@@ -54,6 +55,7 @@ export function InvitationExperience() {
         <RSVP />
         <Closing />
       </main>
+      <Signature />
     </>
   );
 }

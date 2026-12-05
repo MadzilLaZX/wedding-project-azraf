@@ -5,7 +5,7 @@ import { COUPLE, EVENT } from "@/lib/constants";
 
 export function Closing() {
   return (
-    <section className="relative flex flex-col items-center gap-6 overflow-hidden px-6 pb-40 pt-28 text-center sm:pb-52 sm:pt-36">
+    <section className="relative flex flex-col items-center gap-6 overflow-hidden px-6 pb-40 pt-28 text-center sm:pb-56 sm:pt-36 lg:pb-72">
       <RevealOnScroll>
         <Monogram size={48} />
       </RevealOnScroll>
